@@ -29,7 +29,7 @@
     "dompurify": "^3.5.1",
     "highlight.js": "^11.12.0",
     "lucide": "^1.89.0",
-    "mermaid": "^12.4.1"
+    "mermaid": "^13.0.0"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.13.0",
