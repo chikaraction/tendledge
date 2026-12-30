@@ -20,10 +20,9 @@ async function loadMermaid(theme: MermaidTheme): Promise<MermaidModule> {
       theme,
       // エラー時に body へエラー図を勝手に注入させない(エラー表示は自前で出す)
       suppressErrorRendering: true,
-      // ラベルを foreignObject 内 HTML ではなく純粋な SVG text で出させる。
-      // sanitizeMermaidSvg(SVG プロファイル)が foreignObject を落とすため、
-      // これを無効にしないとラベルが消える
-      htmlLabels: false,
+      // ラベルは mermaid 13 から常に純粋な SVG text で出る(htmlLabels 設定は廃止され、
+      // HTML ラベルは別プラグイン)。sanitizeMermaidSvg が foreignObject を落とすため、
+      // HTML ラベルのプラグインは登録しないこと(登録するとラベルが消える)
     });
     initializedTheme = theme;
   }

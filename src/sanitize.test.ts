@@ -86,14 +86,23 @@ describe("sanitizeMermaidSvg: mermaid 生成 SVG のサニタイズ", () => {
     expect(sanitizeMermaidSvg(svg)).not.toContain("onclick");
   });
 
-  it("foreignObject を除去する(htmlLabels 無効化により図はこれに依存しない)", () => {
+  it("foreignObject を除去する(mermaid 13 のラベルは SVG text なので図はこれに依存しない)", () => {
     const svg = "<svg><foreignObject><div>label</div></foreignObject><text>A</text></svg>";
     const sanitized = sanitizeMermaidSvg(svg);
     expect(sanitized).not.toContain("foreignObject");
     expect(sanitized).toContain("<text>");
   });
 
-  it("mermaid の配色が載る style 要素と描画要素(g/rect/path/text/marker)は残す", () => {
+  it("mermaid 13 の配色が載る style 属性(CSS 変数)と、それを参照する属性は残す", () => {
+    const svg =
+      '<svg viewBox="0 0 10 10" style="--_mb:var(--mermaid-mainBkg,#f0f1fe)">' +
+      '<rect width="10" height="10" fill="var(--_mb)"/></svg>';
+    const sanitized = sanitizeMermaidSvg(svg);
+    expect(sanitized).toContain("--_mb:var(--mermaid-mainBkg,#f0f1fe)");
+    expect(sanitized).toContain('fill="var(--_mb)"');
+  });
+
+  it("style 要素と描画要素(g/rect/path/text/marker)は残す", () => {
     const svg =
       '<svg viewBox="0 0 10 10"><style>.node { fill: red; }</style>' +
       '<marker id="arrow"><path d="M0,0"/></marker>' +
