@@ -134,8 +134,8 @@ let currentGenerationController: AbortController | undefined;
  * root 配下の PlantUML / Draw.io コードブロックを図(<img> data URI)に差し替える。
  * 1つでも処理したら true を返す(呼び出し側のアンカー再構築の要否判定に使う)。
  * 挿入は inline SVG ではなく <img> data URI にする: Kroki の SVG は外部サーバー
- * 由来であり、かつ Draw.io はラベルに foreignObject を使う(mermaid のような
- * htmlLabels 無効化で回避できない)。画像コンテキストならスクリプト実行が
+ * 由来であり、かつ Draw.io はラベルに foreignObject を使う(mermaid のように
+ * SVG text だけで出させることができない)。画像コンテキストならスクリプト実行が
  * 構造的に起きないため、サニタイズと表示品質を両立できる。
  */
 export async function renderKrokiBlocks(

@@ -119,9 +119,10 @@ export function sanitizePreviewHtml(html: string): string {
  * mermaid が生成した SVG を挿入前にサニタイズする(多層防御)。
  * 入力はサニタイズ済み DOM の textContent 起点なので理論上は安全だが、
  * mermaid 側の脆弱性への保険として SVG プロファイルで通す。
- * mermaid の配色は SVG 内の <style> に載っており、SVG プロファイルは
- * <style> を残し foreignObject / script / イベント属性を落とすことを
- * テストで固定している(htmlLabels を無効化して foreignObject に依存しない)。
+ * mermaid の配色は SVG の style 属性(CSS 変数)と描画属性に載っており、
+ * SVG プロファイルがそれらを残し foreignObject / script / イベント属性を
+ * 落とすことをテストで固定している(mermaid 13 のラベルは純粋な SVG text で、
+ * foreignObject に依存しない。実物での確認は ui/mermaid.test.ts)。
  */
 export function sanitizeMermaidSvg(svg: string): string {
   return DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true } });
